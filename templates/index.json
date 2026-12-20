@@ -1,1 +1,1 @@
-{ "sections": { "intro": { "type": "home" } }, "order": ["intro"] }
+{ "sections": { "hero": { "type": "hero" }, "drop": { "type": "drop" }, "detail": { "type": "detail" } }, "order": ["hero", "drop", "detail"] }

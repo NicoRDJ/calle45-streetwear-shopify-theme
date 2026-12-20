@@ -1,0 +1,14 @@
+<section class="detail" id="detail">
+  <figure class="reveal"><img width="1400" height="1100" src="{{ 'calle-detail-chest.webp' | asset_url }}" alt="Close view of the chest print and drawcords" loading="lazy"><figcaption><b>450 gsm</b> Brushed cotton that holds its shape.</figcaption></figure>
+  <div class="statement reveal"><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+  <figure class="reveal"><img width="1400" height="1100" src="{{ 'calle-detail-back.webp' | asset_url }}" alt="Close view of the back print" loading="lazy"><figcaption><b>Screen printed</b> The coordinates of the city, on your back.</figcaption></figure>
+</section>
+<section class="fit-section" id="fit">
+  <div class="head reveal"><h2>Find my size</h2><p>Move the sliders.</p></div>
+  <div class="fit-grid reveal">{% render 'finder' %}</div>
+</section>
+{% schema %}
+{ "name": "Up close and fit", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Made to outlast the trend" },
+  { "type": "textarea", "id": "text", "label": "Text", "default": "Double-lined hood, ribbed cuffs and prints pulled by hand in small runs." } ] }
+{% endschema %}

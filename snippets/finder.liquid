@@ -1,0 +1,9 @@
+{% comment %} Size suggestion from height, weight and preferred fit. {% endcomment %}
+<form class="finder" data-finder onsubmit="return false">
+  <label>Height <output></output><input type="range" name="height" min="150" max="200" value="173" data-unit="cm"></label>
+  <label>Weight <output></output><input type="range" name="weight" min="45" max="115" value="70" data-unit="kg"></label>
+  <div class="fit"><label><input type="radio" name="fit" value="0" checked><span>Boxy, as designed</span></label><label><input type="radio" name="fit" value="1"><span>Extra oversized</span></label></div>
+  <p class="answer" aria-live="polite">Your size <b></b></p>
+  <small>A starting point. Check the chest and length in the table if you are between sizes.</small>
+</form>
+<table class="sizes"><tr><th>Size</th><th>Chest</th><th>Length</th></tr><tr data-row="S"><td>S</td><td>112 cm</td><td>68 cm</td></tr><tr data-row="M"><td>M</td><td>118 cm</td><td>70 cm</td></tr><tr data-row="L"><td>L</td><td>124 cm</td><td>72 cm</td></tr><tr data-row="XL"><td>XL</td><td>130 cm</td><td>74 cm</td></tr></table>

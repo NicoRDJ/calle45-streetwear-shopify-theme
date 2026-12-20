@@ -1,0 +1,34 @@
+<section class="drop" id="drop">
+  <div class="head reveal"><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+  <div class="grid">
+    {% for product in collections.all.products %}
+      {% assign kind = product.type | downcase %}
+      {% if kind == 'hoodie' %}{% assign colour = 'Brick' %}{% elsif kind == 'tee' %}{% assign colour = 'Bone' %}{% else %}{% assign colour = 'Natural' %}{% endif %}
+      <article class="card reveal" data-product="{{ kind }}" data-colour="{{ colour }}">
+        <a class="shot" href="{{ product.url }}">
+          {% if kind == 'hoodie' %}
+            <img width="1400" height="1500" class="front" src="{{ 'calle-hoodie-brick-front.webp' | asset_url }}" alt="{{ product.title | escape }}" data-side="front" loading="lazy">
+            <img width="1400" height="1500" class="rear" src="{{ 'calle-hoodie-brick-back.webp' | asset_url }}" alt="" data-side="back" loading="lazy">
+          {% elsif kind == 'tee' %}
+            <img width="1300" height="1400" class="front" src="{{ 'calle-tee-bone.webp' | asset_url }}" alt="{{ product.title | escape }}" data-side="front" loading="lazy">
+          {% else %}
+            <img width="1300" height="1400" class="front" src="{{ 'calle-tote.webp' | asset_url }}" alt="{{ product.title | escape }}" data-side="front" loading="lazy">
+          {% endif %}
+        </a>
+        <div class="info"><h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3><b>{{ product.price | money }}</b></div>
+        {% if kind != 'tote' %}
+          {% render 'swatches', product: product, current: colour %}
+          <div class="quick"><span>Add</span>{% for size in product.options_with_values[1].values %}<button type="button" data-quick="{{ size | escape }}">{{ size | escape }}</button>{% endfor %}</div>
+        {% else %}
+          <div class="quick"><span>One size</span><button type="button" data-quick="One size">Add to bag</button></div>
+        {% endif %}
+        <script type="application/json">{{ product.variants | json }}</script>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Product drop", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "The drop" },
+  { "type": "text", "id": "text", "label": "Text", "default": "Three pieces. Pick a colour, tap a size, done." } ] }
+{% endschema %}

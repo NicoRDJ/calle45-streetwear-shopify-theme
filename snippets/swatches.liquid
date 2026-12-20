@@ -1,0 +1,6 @@
+{% comment %} Colour buttons for a product whose first option is colour. {% endcomment %}
+<div class="swatches" role="group" aria-label="Colour">
+  {% for value in product.options_with_values[0].values %}
+    <button type="button" class="swatch {{ value | downcase }}" data-colour="{{ value | escape }}" aria-label="{{ value | escape }}" aria-pressed="{% if value == current %}true{% else %}false{% endif %}"></button>
+  {% endfor %}
+</div>

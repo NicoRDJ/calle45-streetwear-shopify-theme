@@ -1,6 +1,6 @@
 { "sections": { "main": { "type": "main-product",
   "blocks": {
-    "a": { "type": "spec", "settings": { "name": "Fabric", "value": "450 gsm cotton" } },
-    "b": { "type": "spec", "settings": { "name": "Fit", "value": "Boxy, dropped shoulder" } },
-    "c": { "type": "spec", "settings": { "name": "Print", "value": "Screen printed" } } },
+    "a": { "type": "info", "settings": { "name": "Fabric and fit", "value": "450 gsm brushed cotton. Boxy cut with a dropped shoulder and a double-lined hood." } },
+    "b": { "type": "info", "settings": { "name": "Care", "value": "Wash cold, inside out. Hang to dry and never iron over the print." } },
+    "c": { "type": "info", "settings": { "name": "Shipping and returns", "value": "Free shipping over $120. Exchanges within 30 days." } } },
   "block_order": ["a", "b", "c"] } }, "order": ["main"] }

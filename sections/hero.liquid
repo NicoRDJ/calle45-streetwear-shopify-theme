@@ -1,0 +1,25 @@
+{% assign product = collections.all.products.first %}
+<section class="hero" data-product="hoodie" data-colour="Cobalt">
+  <div class="words" aria-hidden="true"><span>CALLE</span><span>ARRIBA</span></div>
+  <div class="garment">
+    <img class="front" src="{{ 'calle-hoodie-cobalt-front.webp' | asset_url }}" alt="Calle Arriba hoodie, front" data-side="front" width="1400" height="1500">
+    <img class="rear" src="{{ 'calle-hoodie-cobalt-back.webp' | asset_url }}" alt="Calle Arriba hoodie, back" data-side="back" width="1400" height="1500">
+  </div>
+  <div class="hero-copy">
+    <p class="kicker">{{ section.settings.kicker | escape }}</p>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ product.title | escape }} · {{ product.price | money }}</p>
+    <a class="solid" href="{{ product.url }}">Shop the hoodie</a>
+  </div>
+  <div class="hero-tools">
+    <p>Colour: <b data-colour-name>Cobalt</b></p>
+    {% render 'swatches', product: product, current: 'Cobalt' %}
+    <button type="button" data-turn aria-pressed="false">See the back</button>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"><div>{% for i in (1..6) %}<span>FREE SHIPPING OVER $120 ✕ 30 DAY EXCHANGES ✕ PRINTED IN SMALL RUNS ✕ </span>{% endfor %}</div></div>
+{% schema %}
+{ "name": "Poster hero", "settings": [
+  { "type": "text", "id": "kicker", "label": "Small line", "default": "Drop 01 · Medellín" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Heavy cotton for loud streets" } ] }
+{% endschema %}

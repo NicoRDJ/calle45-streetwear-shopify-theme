@@ -1,20 +1,24 @@
-# Calle 45 · Shopify product page
+# Calle 45 · Shopify streetwear theme
 
-Streetwear product page designed like a street poster.
+A streetwear theme designed like a street poster. The garments were modelled and rendered in Blender.
 
-> Concept project: the brand, products and data are fictional.
+> Concept project: the label, the products and the data are fictional.
 
 ![Preview](docs/preview.jpg)
 
-## Features
+## What is in it
 
-- Colour and size picker mapped to real variants, with sold-out state
-- Front and back flip of a drawn garment
-- Size guide dialog and sticky buy bar
+- **Poster hero** where picking a colour reprints the garment and the giant type behind it, with a front and back flip
+- **The drop** grid with colour swatches and one-tap add by size
+- **Product page** with a gallery, hover zoom, variant picker, sold-out state and sticky buy bar
+- **Bag drawer** on the Shopify Ajax cart, with a free shipping bar
+- **Size finder** that suggests a size from height, weight and preferred fit
+
+Product images from your store are not wired in yet: the theme shows the demo renders, named by product type and colour.
 
 ## Stack
 
-Liquid · CSS · JavaScript
+Liquid · JavaScript · CSS · Blender (Cycles)
 
 ## Run it
 
@@ -22,4 +26,6 @@ Liquid · CSS · JavaScript
 shopify theme dev
 ```
 
-The screenshot was rendered locally with mock data. The theme has been checked with Shopify Theme Check, not yet run on a live store.
+To render the images again, see `tools/prints.js` and `tools/render.py`.
+
+The screenshots were made with a local preview and a mocked cart. The theme has been checked with Shopify Theme Check, not run on a live store.

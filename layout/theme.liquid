@@ -7,10 +7,22 @@
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ content_for_header }}
 </head>
-<body>
-  <header class="top"><a class="brand" href="{{ routes.root_url }}">CALLE 45</a><span>Medellín made · concept demo</span><a href="{{ routes.cart_url }}">Bag [<b id="bag-count">{{ cart.item_count }}</b>]</a></header>
+<body data-asset="{{ 'calle-tote.webp' | asset_url }}" data-free-shipping="12000">
+  <header class="top">
+    <a class="brand" href="{{ routes.root_url }}">CALLE 45</a>
+    <nav><a href="{{ routes.root_url }}#drop">The drop</a><a href="{{ routes.root_url }}#detail">Up close</a><a href="{{ routes.root_url }}#fit">Find my size</a></nav>
+    <a class="bag-link" href="{{ routes.cart_url }}" data-open-bag>Bag <b id="bag-count">{{ cart.item_count }}</b></a>
+  </header>
   <main>{{ content_for_layout }}</main>
-  <footer class="foot">Concept demo. Calle 45 is a fictional streetwear label.</footer>
+  <footer class="foot"><span class="brand">CALLE 45</span><p>Concept demo. Calle 45 is a fictional streetwear label and nothing here is for sale.</p></footer>
+
+  <dialog class="bag" aria-labelledby="bag-title">
+    <div class="bag-head"><h2 id="bag-title">Your bag</h2><button type="button" data-close>Close</button></div>
+    <p id="ship-text" aria-live="polite"></p><div class="ship"><i id="ship-bar"></i></div>
+    <ul id="bag-items"></ul>
+    <div class="bag-foot"><p><span>Total</span><b id="bag-total"></b></p><form action="{{ routes.cart_url }}" method="post"><button class="solid" name="checkout">Check out</button></form></div>
+  </dialog>
+  <div id="toast" role="status"></div>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 </body>
 </html>
