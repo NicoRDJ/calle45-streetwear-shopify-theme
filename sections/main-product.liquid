@@ -1,0 +1,50 @@
+<section class="pdp">
+  <div class="look">
+    <div class="big" aria-hidden="true">CALLE ARRIBA</div>
+    <div class="flip" id="flip">{% render 'hoodie', side: 'front' %}{% render 'hoodie', side: 'back' %}</div>
+    <button class="turn" id="turn" type="button">See back</button>
+  </div>
+  <div class="buy">
+    <h1>{{ product.title | escape }}</h1>
+    <p class="price">{{ product.price | money }}</p>
+    <div>{{ product.description }}</div>
+    <div>
+      <p class="label">Colour: <span id="colour-name">{{ product.options_with_values[0].values[0] | escape }}</span></p>
+      <div class="row">
+        {% for value in product.options_with_values[0].values %}
+          {% case value %}{% when 'Asphalt' %}{% assign hex = '#1c1c1c' %}{% assign ink = '#f4e409' %}{% when 'Brick' %}{% assign hex = '#8f2f1f' %}{% assign ink = '#f2eee6' %}{% when 'Cobalt' %}{% assign hex = '#1f37b8' %}{% assign ink = '#f2eee6' %}{% else %}{% assign hex = '#e9e6dd' %}{% assign ink = '#101010' %}{% endcase %}
+          <button class="swatch" type="button" style="background:{{ hex }}" data-colour="{{ value | escape }}" data-hex="{{ hex }}" data-print="{{ ink }}" aria-label="{{ value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="label">Size · <button type="button" id="open-guide">Size guide</button></p>
+      <div class="row">
+        {% for value in product.options_with_values[1].values %}
+          <button type="button" data-size="{{ value | escape }}" aria-pressed="{% if value == 'M' %}true{% else %}false{% endif %}">{{ value | escape }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% form 'product', product, data-add: true %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button class="add" type="submit" style="width:100%">Add to bag</button>
+    {% endform %}
+    <div class="specs">
+      {% for block in section.blocks %}<div {{ block.shopify_attributes }}><span>{{ block.settings.name | escape }}</span><b>{{ block.settings.value | escape }}</b></div>{% endfor %}
+    </div>
+  </div>
+</section>
+<div class="tape" aria-hidden="true"><span>{% for i in (1..8) %}FREE SHIPPING OVER $120 ✕ 30 DAY EXCHANGES ✕ {% endfor %}</span></div>
+<div class="wrap"><h2>{{ section.settings.story | escape }}</h2></div>
+<div class="sticky" id="sticky"><span>{{ product.title | escape }} · {{ product.price | money }}</span><button type="button">Add to bag</button></div>
+<dialog id="guide">
+  <h2>Size guide</h2>
+  <table><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th></tr><tr><td>S</td><td>112</td><td>68</td></tr><tr><td>M</td><td>118</td><td>70</td></tr><tr><td>L</td><td>124</td><td>72</td></tr><tr><td>XL</td><td>130</td><td>74</td></tr></table>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script type="application/json" id="variants">{{ product.variants | json }}</script>
+{% schema %}
+{ "name": "Product poster",
+  "settings": [{ "type": "textarea", "id": "story", "label": "Closing line", "default": "Cut heavy, printed in small runs, made to outlast the trend." }],
+  "blocks": [{ "type": "spec", "name": "Spec", "settings": [{ "type": "text", "id": "name", "label": "Name" }, { "type": "text", "id": "value", "label": "Value" }] }] }
+{% endschema %}

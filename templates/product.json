@@ -1,0 +1,6 @@
+{ "sections": { "main": { "type": "main-product",
+  "blocks": {
+    "a": { "type": "spec", "settings": { "name": "Fabric", "value": "450 gsm cotton" } },
+    "b": { "type": "spec", "settings": { "name": "Fit", "value": "Boxy, dropped shoulder" } },
+    "c": { "type": "spec", "settings": { "name": "Print", "value": "Screen printed" } } },
+  "block_order": ["a", "b", "c"] } }, "order": ["main"] }

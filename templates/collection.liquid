@@ -1,0 +1,4 @@
+<div class="wrap">
+  <h1>{{ collection.title | escape }}</h1>
+  <ul>{% for product in collection.products %}<li><a href="{{ product.url }}">{{ product.title | escape }}</a> · {{ product.price | money }}</li>{% endfor %}</ul>
+</div>

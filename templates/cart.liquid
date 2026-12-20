@@ -1,0 +1,14 @@
+<div class="wrap">
+  <h1>{{ 'cart.title' | t }}</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <p><a href="{{ item.url }}">{{ item.title | escape }}</a> × {{ item.quantity }} · {{ item.final_line_price | money }}</p>
+      {% endfor %}
+      <p><strong>{{ cart.total_price | money }}</strong></p>
+      <button class="btn" name="checkout">{{ 'cart.checkout' | t }}</button>
+    </form>
+  {% else %}
+    <p>{{ 'cart.empty' | t }}</p>
+  {% endif %}
+</div>

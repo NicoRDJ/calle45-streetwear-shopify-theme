@@ -1,0 +1,12 @@
+{% comment %} Drawn garment, recoloured by the colour picker. side: front | back {% endcomment %}
+<svg viewBox="0 0 500 560" role="img" aria-label="Hoodie, {{ side }} view">
+  <path d="M170 92c10-44 40-70 80-70s70 26 80 70l82 36 62 214-70 22-34-112 6 280H124l6-280-34 112-70-22 62-214Z" fill="var(--garment)"/>
+  <path d="M124 492h252v40H124Z" fill="#0004"/><path d="M42 326l66 21-6 22-66-21Zm416 0-66 21 6 22 66-21Z" fill="#0004"/>
+  {% if side == 'front' %}
+    <path d="M170 92c12 52 42 82 80 82s68-30 80-82c-16-34-46-48-80-48s-64 14-80 48Z" fill="#0006"/><path d="M228 168v82m44-82v82" stroke="var(--print)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M168 372h164l30 98H138Z" fill="none" stroke="#ffffff33" stroke-width="4"/><text x="318" y="262" text-anchor="middle" font-family="Anton" font-size="34" fill="var(--print)">C/45</text>
+  {% else %}
+    <path d="M170 92c6 70 42 108 80 108s74-38 80-108c-20 28-50 40-80 40s-60-12-80-40Z" fill="#0004"/>
+    <text x="250" y="330" text-anchor="middle" font-family="Anton" font-size="118" fill="var(--print)">45</text><text x="250" y="376" text-anchor="middle" font-family="Anton" font-size="34" fill="var(--print)">CALLE ARRIBA</text>
+  {% endif %}
+</svg>
